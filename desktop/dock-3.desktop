@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Editor
+Icon=accessories-text-editor
+Exec=mousepad

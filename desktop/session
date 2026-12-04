@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+base=/usr/local/share/luma
+export XDG_CURRENT_DESKTOP=Luma
+export XDG_SESSION_DESKTOP=luma
+: "${XDG_CONFIG_HOME:=$HOME/.config}"
+export XDG_CONFIG_HOME
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && [ "${1:-}" != "--with-bus" ]; then
+    exec dbus-run-session -- "$0" --with-bus
+fi
+export GTK_THEME=Adwaita:dark
+feh --no-fehbg --bg-fill "$base/tide.jpg"
+picom --config "$base/picom.conf" &
+tint2 -c "$base/top.tint2rc" &
+tint2 -c "$base/dock.tint2rc" &
+if command -v nm-applet >/dev/null; then nm-applet & fi
+exec openbox --config-file "$base/openbox.xml"

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Log Out of Luma
+OnlyShowIn=Luma;
+Icon=system-log-out
+Exec=openbox --exit

@@ -1,0 +1,20 @@
+* {
+    background-color: transparent;
+    text-color: #f3f6ff;
+    font: "DejaVu Sans 12";
+}
+window {
+    width: 48%;
+    background-color: #192738ed;
+    border: 1px;
+    border-color: #b7cee5aa;
+    border-radius: 18px;
+}
+mainbox { padding: 18px; spacing: 12px; children: [ inputbar, listview ]; }
+inputbar { padding: 10px; background-color: #ffffff15; border-radius: 9px; children: [ entry ]; }
+entry { placeholder: "Search applications"; }
+listview { lines: 7; spacing: 3px; }
+element { padding: 7px; spacing: 10px; border-radius: 8px; children: [ element-icon, element-text ]; }
+element selected { background-color: #719ec566; }
+element-icon { size: 25px; }
+element-text { vertical-align: 0.5; }

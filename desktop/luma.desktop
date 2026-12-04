@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Luma Glass
+Comment=Luma X11 desktop
+Exec=/usr/local/bin/luma-session
+Type=Application
+DesktopNames=Luma
