@@ -1,0 +1,24 @@
+name: Build LumaOS live ISO
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build in Debian 13
+        run: |
+          docker run --rm --privileged -v "$GITHUB_WORKSPACE:/src" debian:trixie bash -ec '
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y live-build debootstrap xorriso isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin mtools dosfstools squashfs-tools ca-certificates
+            bash /src/build-iso.sh
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LumaOS-amd64-live
+          path: out/
+          if-no-files-found: error
+          compression-level: 0
