@@ -14,9 +14,12 @@ lb config --mode debian --system live --distribution trixie --architectures amd6
   --iso-volume LumaOS
 cp "$src/packages" config/package-lists/luma.list.chroot
 printf '%s\n' live-boot live-config live-config-systemd firmware-realtek firmware-iwlwifi firmware-atheros >> config/package-lists/luma.list.chroot
-root=config/includes.chroot
+root="$work/config/includes.chroot"
 bash "$src/stage.sh" "$root"
-mkdir -p "$root/etc/lightdm/lightdm.conf.d"
+test -x "$root/usr/local/bin/luma-session"
+test -s "$root/usr/share/xsessions/luma.desktop"
+mkdir -p "$root/etc/lightdm/lightdm.conf.d" "$root/etc/live/config.conf.d"
+printf '%s\n' 'LIVE_USERNAME=luma' 'LIVE_HOSTNAME=luma' 'LIVE_X_SESSION_MANAGER=/usr/local/bin/luma-session' > "$root/etc/live/config.conf.d/99-luma.conf"
 cat > "$root/etc/lightdm/lightdm.conf.d/99-luma.conf" <<'CFG'
 [Seat:*]
 user-session=luma
